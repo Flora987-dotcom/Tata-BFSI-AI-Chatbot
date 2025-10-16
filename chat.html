@@ -1,0 +1,70 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tata Capital - Demo Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; }
+    .chat { width: 420px; margin:40px auto; background:white; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:16px; }
+    .messages { height: 320px; overflow:auto; border:1px solid #eee; padding:10px; }
+    .msg { margin:8px 0; }
+    .bot { color:#0b5ed7; font-weight:600; }
+    .user { text-align:right; color:#333; }
+    .input-row { display:flex; gap:8px; margin-top:8px; }
+    input[type=text], input[type=number] { flex:1; padding:8px; }
+    button { padding:8px 12px; }
+    .small { font-size:12px; color:#666; }
+    a.pdf { display:inline-block; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="chat">
+    <h3 style="color:#0b5ed7;margin:0 0 8px 0">Tata Capital — Demo Chatbot</h3>
+    <div class="messages" id="messages"></div>
+    <div class="small">Use phone from demo set (e.g., 9876500010 ... 9876500100)</div>
+    <div class="input-row">
+      <input id="phone" placeholder="Your phone (from demo dataset)">
+      <input id="amount" placeholder="Loan amount" type="number">
+      <input id="tenure" placeholder="Tenure months" type="number">
+      <button onclick="startApply()">Apply</button>
+    </div>
+    <div style="margin-top:8px">
+      <input id="salary" placeholder="(Optional) Monthly salary for pending cases" type="number">
+      <button onclick="submitSalary()">Submit Salary</button>
+    </div>
+    <div id="result"></div>
+  </div>
+<script>
+function appendMsg(who, txt){ const m = document.getElementById('messages'); const div = document.createElement('div'); div.className='msg '+(who==='bot'?'bot':'user'); div.innerText = txt; m.appendChild(div); m.scrollTop = m.scrollHeight; }
+async function startApply(){
+  const phone = document.getElementById('phone').value.trim();
+  const amount = document.getElementById('amount').value.trim();
+  const tenure = document.getElementById('tenure').value.trim() || '12';
+  if(!phone||!amount){ alert('phone and amount required (use demo data)'); return; }
+  appendMsg('user', `Applying: phone=${phone}, amount=₹${amount}, tenure=${tenure} months`);
+  appendMsg('bot','Verifying your phone in CRM...');
+  const res = await fetch('/master/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone, requested_amount: amount, tenure_months: tenure})});
+  const j = await res.json();
+  console.log(j);
+  if(j.status==='FAILED' || j.status==='REJECTED'){ appendMsg('bot','Status: '+j.status+' — '+j.reason); }
+  else if(j.status==='PENDING'){ appendMsg('bot','Status: PENDING — salary required. Please enter salary and click "Submit Salary".'); }
+  else if(j.status==='APPROVED'){ appendMsg('bot','Congratulations — Your loan is APPROVED! Download sanction letter:'); appendMsg('bot','Download: '+j.sanction_pdf); const a = document.createElement('a'); a.href=j.sanction_pdf; a.innerText='Download Sanction PDF'; a.className='pdf'; a.target='_blank'; document.getElementById('result').appendChild(a); }
+  else{ appendMsg('bot','Unexpected response: '+JSON.stringify(j)); }
+}
+
+async function submitSalary(){
+  const phone = document.getElementById('phone').value.trim();
+  const amount = document.getElementById('amount').value.trim();
+  const tenure = document.getElementById('tenure').value.trim() || '12';
+  const salary = document.getElementById('salary').value.trim();
+  if(!phone||!amount||!salary){ alert('provide phone, amount and salary'); return; }
+  appendMsg('user', `Submitting salary ₹${salary} for phone ${phone}`);
+  const res = await fetch('/master/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone, requested_amount: amount, tenure_months: tenure, salary: salary})});
+  const j = await res.json();
+  if(j.status==='APPROVED'){ appendMsg('bot','Approved after salary verification!'); const a = document.createElement('a'); a.href=j.sanction_pdf; a.innerText='Download Sanction PDF'; a.className='pdf'; a.target='_blank'; document.getElementById('result').appendChild(a); }
+  else{ appendMsg('bot','Result: '+j.status+' — '+j.reason); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "customer_id": "CUST001",
+    "name": "Anita Sharma",
+    "age": 31,
+    "city": "Bengaluru",
+    "phone": "9876500010",
+    "email": "anita@example.com",
+    "current_loans": 0,
+    "credit_score": 780,
+    "preapproved_limit": 200000,
+    "salary": 60000
+  },
+  {
+    "customer_id": "CUST002",
+    "name": "Ravi Kumar",
+    "age": 28,
+    "city": "Chennai",
+    "phone": "9876500020",
+    "email": "ravi@example.com",
+    "current_loans": 1,
+    "credit_score": 720,
+    "preapproved_limit": 150000,
+    "salary": 45000
+  },
+  {
+    "customer_id": "CUST003",
+    "name": "Pooja Singh",
+    "age": 35,
+    "city": "Mumbai",
+    "phone": "9876500030",
+    "email": "pooja@example.com",
+    "current_loans": 0,
+    "credit_score": 820,
+    "preapproved_limit": 300000,
+    "salary": 120000
+  },
+  {
+    "customer_id": "CUST004",
+    "name": "Suresh Reddy",
+    "age": 41,
+    "city": "Hyderabad",
+    "phone": "9876500040",
+    "email": "suresh@example.com",
+    "current_loans": 2,
+    "credit_score": 660,
+    "preapproved_limit": 80000,
+    "salary": 35000
+  },
+  {
+    "customer_id": "CUST005",
+    "name": "Neha Patel",
+    "age": 30,
+    "city": "Ahmedabad",
+    "phone": "9876500050",
+    "email": "neha@example.com",
+    "current_loans": 0,
+    "credit_score": 750,
+    "preapproved_limit": 180000,
+    "salary": 55000
+  },
+  {
+    "customer_id": "CUST006",
+    "name": "Amit Verma",
+    "age": 38,
+    "city": "Delhi",
+    "phone": "9876500060",
+    "email": "amit@example.com",
+    "current_loans": 1,
+    "credit_score": 695,
+    "preapproved_limit": 100000,
+    "salary": 40000
+  },
+  {
+    "customer_id": "CUST007",
+    "name": "Sana Khan",
+    "age": 29,
+    "city": "Kolkata",
+    "phone": "9876500070",
+    "email": "sana@example.com",
+    "current_loans": 0,
+    "credit_score": 860,
+    "preapproved_limit": 250000,
+    "salary": 90000
+  },
+  {
+    "customer_id": "CUST008",
+    "name": "Karan Mehta",
+    "age": 33,
+    "city": "Pune",
+    "phone": "9876500080",
+    "email": "karan@example.com",
+    "current_loans": 0,
+    "credit_score": 710,
+    "preapproved_limit": 120000,
+    "salary": 48000
+  },
+  {
+    "customer_id": "CUST009",
+    "name": "Ritika Joshi",
+    "age": 27,
+    "city": "Noida",
+    "phone": "9876500090",
+    "email": "ritika@example.com",
+    "current_loans": 0,
+    "credit_score": 640,
+    "preapproved_limit": 60000,
+    "salary": 30000
+  },
+  {
+    "customer_id": "CUST010",
+    "name": "Manish Gupta",
+    "age": 45,
+    "city": "Jaipur",
+    "phone": "9876500100",
+    "email": "manish@example.com",
+    "current_loans": 3,
+    "credit_score": 780,
+    "preapproved_limit": 200000,
+    "salary": 70000
+  }
+]
